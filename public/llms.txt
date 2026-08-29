@@ -1,0 +1,27 @@
+# Coldran
+
+> Coldran is a website for exploring the Coldran project, its team, content, offerings, and ways to connect.
+
+Explore Coldran through its informational pages, blog, case studies, pricing, demo, team, and contact options. The site also provides opportunities to play with the project, request features, and learn about its purpose.
+
+## Main
+
+- [Home](https://coldran.com/): Coldran website homepage
+- [About](https://coldran.com/about): About Coldran
+- [Why Coldran](https://coldran.com/why-coldran): Reasons to choose Coldran
+- [Team](https://coldran.com/team): Coldran team
+- [Blog](https://coldran.com/blog): Coldran blog
+- [Case Studies](https://coldran.com/case-studies): Coldran case studies
+
+## Get Started
+
+- [Demo](https://coldran.com/demo): Explore a Coldran demo
+- [Pricing](https://coldran.com/pricing): Coldran pricing information
+- [Enterprise Contact](https://coldran.com/enterprise-contact): Contact Coldran for enterprise inquiries
+- [Play With Us](https://coldran.com/play-with-us): Play with Coldran
+- [Feature Requests](https://coldran.com/feature-requests): Submit or explore feature requests
+
+## Legal
+
+- [Privacy](https://coldran.com/privacy): Coldran privacy information
+- [Terms](https://coldran.com/terms): Coldran terms of use
