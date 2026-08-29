@@ -1,0 +1,8 @@
+/* TEAM */
+Maintainer: ColdranAI
+Site: https://coldran.com
+
+/* SITE */
+Last update: 2026-08-29
+Repository: https://github.com/ColdranAI/web
+Components: react, next, tailwindcss, typescript

@@ -1,0 +1,236 @@
+---
+title: "How to Connect Customer Feedback to Jira, GitHub, and GitLab"
+description: "Learn how to connect customer feedback to Jira, GitHub, and GitLab so teams can prioritize requests, create work items, and close the feedback loop."
+date: 2026-08-29
+tags:
+  - customer feedback
+  - Jira
+  - GitHub
+  - GitLab
+  - product management
+---
+
+# How to Connect Customer Feedback to Jira, GitHub, and GitLab
+
+Customer feedback is most valuable when it reaches the people who can act on it. By connecting customer feedback to Jira, GitHub, and GitLab, product and engineering teams can turn requests, pain points, and ideas into structured work without losing the customer context behind each item.
+
+The right workflow helps teams collect feedback, identify themes, prioritize opportunities, and keep customers informed as work progresses. This guide explains how to connect customer feedback to Jira, GitHub, and GitLab and what to consider when choosing a feedback workflow.
+
+## Why connect customer feedback to development tools?
+
+Feedback often arrives through multiple channels: support conversations, sales calls, interviews, email, chat, and in-product forms. If those conversations stay separate from development planning, important information can be missed.
+
+A connected workflow gives teams a shared path from customer input to product delivery:
+
+1. A customer submits feedback or a feature request.
+2. The team organizes and evaluates the request.
+3. A product or engineering team creates a corresponding work item.
+4. The work item is tracked in Jira, GitHub, or GitLab.
+5. Status updates are shared with the customer or broader audience.
+
+This connection reduces duplicate work and makes feedback more actionable. Instead of manually copying every request into a project tracker, teams can preserve the original context and create a clear relationship between customer needs and development tasks.
+
+It also helps answer important questions:
+
+- Which customers requested this feature?
+- How often does the problem occur?
+- Which segment is affected?
+- Is there an existing issue or request?
+- What is the current delivery status?
+- Who should be notified when the work is complete?
+
+A platform such as [Coldran](/) can provide a central place to collect and organize feedback before it is connected to the tools your team already uses.
+
+## Choose the right workflow before connecting tools
+
+An integration is only useful when it supports a clear process. Before connecting customer feedback to Jira, GitHub, or GitLab, decide how your team wants feedback to move through the organization.
+
+### Define the source of truth
+
+Decide where customer feedback should be reviewed and prioritized. Your development platform may be the source of truth for technical execution, while a feedback management system remains the source of truth for customer demand and communication.
+
+This separation can be helpful:
+
+- Feedback tools capture customer language, votes, accounts, and themes.
+- Product tools manage estimates, assignments, sprints, milestones, and releases.
+- The integration connects the two without forcing either system to do everything.
+
+Review how [Coldran’s approach](/why-coldran) fits with your existing product and engineering process.
+
+### Establish feedback statuses
+
+Use simple statuses that customers and internal teams can understand. For example:
+
+- New
+- Under review
+- Planned
+- In progress
+- Completed
+- Not planned
+
+Your internal Jira, GitHub, or GitLab workflow may include more detailed states, but customer-facing statuses should remain clear and meaningful.
+
+### Decide what should become an issue
+
+Not every comment needs a development ticket. A useful rule is to create an issue when feedback represents:
+
+- A validated product problem
+- A repeatable bug
+- A specific feature request
+- A usability improvement with clear impact
+- A commitment already made to a customer
+
+For broader or duplicate feedback, link it to an existing item rather than creating another issue.
+
+## How to connect customer feedback to Jira
+
+Jira is commonly used by product and engineering teams that need detailed workflows, issue types, permissions, and reporting. Connecting customer feedback to Jira can help teams move from qualitative input to structured delivery work.
+
+### Map feedback to Jira issue types
+
+Start by defining which feedback categories map to Jira issue types. A possible structure could include:
+
+- Bug reports → Bug
+- Feature requests → Story or Task
+- Larger product opportunities → Epic
+- Research items → Task
+- Customer follow-ups → Linked task or internal action
+
+The exact mapping depends on your Jira configuration. The goal is to avoid overwhelming engineering teams with unfiltered submissions while preserving the original customer context.
+
+### Include useful context in each Jira issue
+
+A Jira issue created from feedback should contain enough information for the team to evaluate it quickly. Consider including:
+
+- Original feedback summary
+- Customer problem or desired outcome
+- Number of related requests
+- Customer segment or account type
+- Relevant links and attachments
+- Business impact
+- Feedback source
+- Link back to the complete feedback record
+
+A short, problem-focused summary is usually more useful than copying a long conversation into the description. Keep the full record available through a link so engineers can review details when needed.
+
+### Sync status thoughtfully
+
+Status synchronization should be intentional. For example, when a Jira issue moves to “In Progress,” the associated feedback item might move to “Planned” or “In progress.” When the issue is released, the feedback record can be marked “Completed,” subject to a product manager’s review.
+
+Avoid exposing internal workflow states that may confuse customers. “Blocked,” “Needs refinement,” or “Waiting for QA” may be useful internally but are not always appropriate as public statuses.
+
+Teams evaluating a feedback workflow can [request a demo](/demo) to discuss how it may fit their Jira process.
+
+## How to connect customer feedback to GitHub
+
+GitHub is a natural fit for teams that manage product work through repositories, Issues, Projects, labels, and pull requests. Connecting feedback to GitHub can make customer-driven work visible alongside the code and documentation it affects.
+
+### Use labels and templates consistently
+
+Create a labeling system that distinguishes customer-driven work from other issues. Labels might identify:
+
+- Feedback
+- Feature request
+- Bug
+- Usability
+- Customer-reported
+- High demand
+- Needs discovery
+
+Issue templates can standardize the information sent to GitHub. A template might ask for the customer problem, expected outcome, supporting feedback, and links to related requests.
+
+### Link requests to GitHub Issues
+
+When a request is validated, create or link it to a GitHub Issue. The connection should make it possible to move in both directions:
+
+- Product teams can open the GitHub Issue from the feedback record.
+- Engineers can open the originating feedback from GitHub.
+- Stakeholders can see whether a request is being considered, implemented, or completed.
+
+For larger initiatives, connect multiple feedback records to a single GitHub Issue or Project item. This prevents duplicate issues while showing the breadth of customer demand.
+
+### Connect pull requests and releases
+
+Where possible, link GitHub Issues to pull requests and releases. This creates a traceable path from customer need to implementation. It also gives product and customer-facing teams a reliable way to confirm when work has shipped.
+
+Do not assume that merging a pull request automatically means the customer problem is solved. Product teams should verify the release, documentation, and communication before marking feedback complete.
+
+## How to connect customer feedback to GitLab
+
+GitLab combines planning, source control, CI/CD, and deployment workflows. A connection between customer feedback and GitLab can help teams carry customer context from discovery through implementation and release.
+
+### Map feedback to GitLab Issues and Epics
+
+Use GitLab Issues for focused bugs, improvements, and feature work. Use Epics for larger opportunities that involve multiple issues or milestones.
+
+A practical model might look like this:
+
+- Individual customer problem → GitLab Issue
+- Related requests for the same outcome → One issue with linked feedback
+- Multi-stage initiative → GitLab Epic
+- Release tracking → Milestone or iteration
+
+This structure allows customer demand to influence prioritization without turning every piece of feedback into an independent development task.
+
+### Preserve customer context in GitLab
+
+Include a concise summary and a link to the source feedback. Add relevant information such as affected users, use cases, frequency, urgency, and any promised follow-up.
+
+GitLab labels can also help teams filter customer-driven work by product area, request type, customer segment, or release target. Keep the system simple enough that teams will apply labels consistently.
+
+### Use milestones for communication
+
+When customer-driven work is assigned to a milestone, product and support teams can more easily identify what may be included in an upcoming release. After deployment, confirm that the delivered change addresses the original need before updating the feedback status.
+
+## Best practices for a reliable feedback integration
+
+### Avoid duplicate work
+
+Before creating a new Jira Issue, GitHub Issue, or GitLab Issue, search for an existing item. Duplicate tickets fragment demand and make prioritization harder.
+
+### Keep synchronization selective
+
+Sync the fields and events that teams actually need. Excessive automation can create noise, duplicate notifications, and confusing status changes.
+
+### Protect sensitive customer information
+
+Customer feedback may contain personal, commercial, or confidential information. Limit what is copied into development tools, use appropriate permissions, and follow your organization’s data policies. Review your chosen platform’s [privacy information](/privacy) and terms before implementation.
+
+### Close the loop
+
+A connected workflow should help teams communicate outcomes, not just create tickets. When a request ships, notify relevant customers or publish an update. If a request will not be built, provide a clear internal reason and determine whether a customer response is appropriate.
+
+### Measure workflow quality
+
+Useful operational measures include:
+
+- Time from feedback submission to review
+- Percentage of requests linked to existing work
+- Number of duplicate issues
+- Time from validation to development
+- Feedback items updated after release
+- Requests with a clear outcome
+
+These measures help identify process problems without reducing customer feedback to a simple vote count.
+
+## Is a connected feedback workflow right for your team?
+
+The best setup depends on your team size, development methodology, customer volume, and existing tools. A small team may need a lightweight connection to GitHub Issues, while a larger organization may need structured workflows across Jira projects or GitLab groups.
+
+Look for a solution that makes it easy to:
+
+- Collect feedback from multiple sources
+- Organize requests by theme and customer need
+- Connect one request to existing work
+- Preserve context for product and engineering
+- Control permissions and sensitive data
+- Share progress with customers
+- Fit your current development process
+
+You can explore [feature requests](/feature-requests), review [pricing](/pricing), or [contact the enterprise team](/enterprise-contact) to evaluate the right approach for your organization.
+
+## Conclusion
+
+To connect customer feedback to Jira, GitHub, and GitLab effectively, focus on the workflow rather than the integration alone. Capture feedback in a consistent place, validate and group related requests, create development work with useful context, and synchronize only the statuses and information your teams need.
+
+With the right process, customer feedback becomes a practical input to product planning and engineering delivery—helping teams build with clearer priorities and keep customers informed from request to release.
