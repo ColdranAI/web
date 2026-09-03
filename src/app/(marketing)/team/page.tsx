@@ -1,6 +1,4 @@
-import { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,16 +18,14 @@ import {
   Users,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Our Team | Meet the Solo Developer Behind the Magic",
-  description:
-    "Meet Arjun Aditya, the one-person army who built this entire platform. Yes, just one person. We're as surprised as you are.",
-  openGraph: {
-    title: "Our Team | Meet the Solo Developer Behind the Magic",
-    description:
-      "Meet Arjun Aditya, the one-person army who built this entire platform.",
+export const meta = () => [
+  { title: "Our Team | Meet the Solo Developer Behind the Magic" },
+  {
+    name: "description",
+    content:
+      "Meet Arjun Aditya, the one-person army who built this entire platform. Yes, just one person. We're as surprised as you are.",
   },
-};
+];
 
 export default function TeamPage() {
   return (
@@ -69,7 +65,7 @@ export default function TeamPage() {
             <Card className="w-full max-w-md transition-shadow duration-300">
               <CardHeader className="text-center pb-4">
                 <div className="relative mx-auto mb-4">
-                  <Image
+                  <img
                     src="/arjun.jpg"
                     alt="Arjun Aditya"
                     className="rounded-full"
@@ -216,10 +212,10 @@ export default function TeamPage() {
             talk code!
           </p>
           <div className="space-x-4">
-            <Link href="/contact">
+            <Link href="/enterprise-contact">
               <Button size="lg">Get in Touch</Button>
             </Link>
-            <Link href="/about-arjun">
+            <Link href="/about">
               <Button variant="outline" size="lg">
                 Learn More About Arjun
               </Button>

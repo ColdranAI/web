@@ -1,17 +1,13 @@
 import { ContactForm } from "@/components/contact-form";
-import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Contact Us - Coldran",
-  description:
-    "Get in touch with Coldran to transform your customer feedback into actionable insights. Contact our team to discuss your business needs.",
-  openGraph: {
-    title: "Contact Us - Coldran",
-    description:
-      "Get in touch with Coldran to transform your customer feedback into actionable insights.",
-    type: "website",
+export const meta = () => [
+  { title: "Contact Us - Coldran" },
+  {
+    name: "description",
+    content:
+      "Get in touch with Coldran to transform your customer feedback into actionable insights. Contact our team to discuss your business needs.",
   },
-};
+];
 
 export default function ContactPage() {
   return (

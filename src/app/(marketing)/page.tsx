@@ -1,46 +1,14 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 import {
   CreateAgent,
-  IDEAgent,
-  Forms,
-  Questions,
   ToDo,
-  ProductPr,
-  ProductIssue,
-  CustomerCalls,
   ProductPrBottomLeft,
   PRIssues,
 } from "@/components/svgs";
 import { CustomerHero } from "@/components/svgs/customer-hero";
 
 export default function Home() {
-  const [mounted, setMounted] = useState(false);
-  const [randomizedComponents, setRandomizedComponents] = useState<
-    React.ComponentType<{ className?: string }>[]
-  >([]);
-
-  useEffect(() => {
-    const components = [
-      CreateAgent,
-      IDEAgent,
-      Forms,
-      Questions,
-      ToDo,
-      ProductPr,
-      ProductIssue,
-      CustomerCalls,
-    ];
-
-    // Shuffle components
-    const shuffled = [...components].sort(() => Math.random() - 0.5);
-    setRandomizedComponents(shuffled);
-    setMounted(true);
-  }, []);
-
   return (
     <div className="mx-auto px-4 lg:px-6 h-auto my-10">
       <div className="md:min-h-screen pt-10 pb-20 md:pb-0 flex flex-col justify-center">

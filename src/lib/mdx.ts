@@ -1,8 +1,22 @@
-import fs from "fs";
-import path from "path";
 import matter from "gray-matter";
 
-interface BlogPost {
+// MDX content is bundled as raw strings via Vite so it works in every runtime
+// (build-time prerender and the Cloudflare Worker alike) with no fs access.
+const blogFiles = import.meta.glob("/content/blog/*.mdx", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+const caseStudyFiles = import.meta.glob("/content/case-studies/*.mdx", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+const slugOf = (path: string) => path.split("/").pop()!.replace(/\.mdx$/, "");
+
+export interface BlogPost {
   slug: string;
   title: string;
   description: string;
@@ -11,11 +25,10 @@ interface BlogPost {
   tags: string[];
   featured: boolean;
   published: boolean;
-  readingTime: number;
   content: string;
 }
 
-interface CaseStudy {
+export interface CaseStudy {
   slug: string;
   title: string;
   description: string;
@@ -25,142 +38,33 @@ interface CaseStudy {
   tags: string[];
   featured: boolean;
   published: boolean;
-  results: Array<{
-    metric: string;
-    value: string;
-    description: string;
-  }>;
+  results: Array<{ metric: string; value: string; description: string }>;
   content: string;
 }
 
-export async function getBlogPosts(): Promise<BlogPost[]> {
-  try {
-    const blogDir = path.join(process.cwd(), "content/blog");
+function parseAll<T>(files: Record<string, string>): T[] {
+  return Object.entries(files).map(([path, raw]) => {
+    const { data, content } = matter(raw);
+    return { slug: slugOf(path), content, ...data } as T;
+  });
+}
 
-    if (!fs.existsSync(blogDir)) {
-      console.log("Blog posts directory not found, returning empty array");
-      return [];
-    }
-
-    const files = fs.readdirSync(blogDir);
-    const posts = files
-      .filter((file) => file.endsWith(".mdx"))
-      .map((file) => {
-        const slug = file.replace(".mdx", "");
-        const filePath = path.join(blogDir, file);
-        const fileContent = fs.readFileSync(filePath, "utf8");
-        const { data, content } = matter(fileContent);
-
-        return {
-          slug,
-          title: data.title || "",
-          description: data.description || "",
-          date: data.date || "",
-          author: data.author || "",
-          tags: data.tags || [],
-          published: data.published !== false,
-          featured: data.featured || false,
-          readingTime: data.readingTime || "5 min read",
-          content: content || "",
-        };
-      })
-      .filter((post) => post.published)
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-    return posts;
-  } catch (error) {
-    console.error("Error reading blog posts:", error);
-    return [];
-  }
+export function getBlogPosts(): BlogPost[] {
+  return parseAll<BlogPost>(blogFiles)
+    .filter((p) => p.published !== false)
+    .sort((a, b) => +new Date(b.date) - +new Date(a.date));
 }
 
 export function getBlogPost(slug: string): BlogPost | null {
-  const blogDir = path.join(process.cwd(), "content/blog");
-  const filePath = path.join(blogDir, `${slug}.mdx`);
-
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
-
-  try {
-    const fileContent = fs.readFileSync(filePath, "utf8");
-    const { data, content } = matter(fileContent);
-
-    return {
-      slug,
-      content,
-      ...data,
-    } as BlogPost;
-  } catch (error) {
-    console.error(`Error loading blog post ${slug}:`, error);
-    return null;
-  }
+  return getBlogPosts().find((p) => p.slug === slug) ?? null;
 }
 
 export function getCaseStudies(): CaseStudy[] {
-  const caseStudiesDir = path.join(process.cwd(), "content/case-studies");
-
-  if (!fs.existsSync(caseStudiesDir)) {
-    console.log("Case studies directory not found, returning empty array");
-    return [];
-  }
-
-  const files = fs.readdirSync(caseStudiesDir);
-  const caseStudies = files
-    .filter((file) => file.endsWith(".mdx"))
-    .map((file) => {
-      const slug = file.replace(".mdx", "");
-      const filePath = path.join(caseStudiesDir, file);
-      const fileContent = fs.readFileSync(filePath, "utf8");
-      const { data, content } = matter(fileContent);
-
-      return {
-        slug,
-        content,
-        ...data,
-      } as CaseStudy;
-    });
-
-  return caseStudies
-    .filter((cs) => cs.published)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return parseAll<CaseStudy>(caseStudyFiles)
+    .filter((c) => c.published !== false)
+    .sort((a, b) => +new Date(b.date) - +new Date(a.date));
 }
 
 export function getCaseStudy(slug: string): CaseStudy | null {
-  const caseStudiesDir = path.join(process.cwd(), "content/case-studies");
-  const filePath = path.join(caseStudiesDir, `${slug}.mdx`);
-
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
-
-  try {
-    const fileContent = fs.readFileSync(filePath, "utf8");
-    const { data, content } = matter(fileContent);
-
-    return {
-      slug,
-      content,
-      ...data,
-    } as CaseStudy;
-  } catch (error) {
-    console.error(`Error loading case study ${slug}:`, error);
-    return null;
-  }
-}
-
-export function getAllSlugs(type: "blog" | "case-studies"): string[] {
-  const directory =
-    type === "blog"
-      ? path.join(process.cwd(), "content/blog")
-      : path.join(process.cwd(), "content/case-studies");
-
-  try {
-    const fileNames = fs.readdirSync(directory);
-    return fileNames
-      .filter((name) => name.endsWith(".mdx"))
-      .map((fileName) => fileName.replace(/\.mdx$/, ""));
-  } catch (error) {
-    return [];
-  }
+  return getCaseStudies().find((c) => c.slug === slug) ?? null;
 }

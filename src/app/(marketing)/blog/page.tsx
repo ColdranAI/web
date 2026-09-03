@@ -1,11 +1,18 @@
 import { getBlogPosts } from "@/lib/mdx";
-import Link from "next/link";
+import Link from "@/components/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, User, ArrowRight } from "lucide-react";
+import type { Route } from "./+types/page";
 
-export default async function BlogPage() {
-  const posts = await getBlogPosts();
+export function loader() {
+  return { posts: getBlogPosts() };
+}
+
+export const meta = () => [{ title: "Blog | Coldran" }];
+
+export default function BlogPage({ loaderData }: Route.ComponentProps) {
+  const { posts } = loaderData;
 
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-12">

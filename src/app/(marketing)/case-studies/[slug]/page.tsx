@@ -1,61 +1,36 @@
-import { getCaseStudy, getAllSlugs } from "@/lib/mdx";
-import { notFound } from "next/navigation";
+import { getCaseStudy } from "@/lib/mdx";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, Building2, TrendingUp } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/link";
 import { Separator } from "@/components/ui/separator";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import "highlight.js/styles/github-dark.css";
+import type { Route } from "./+types/page";
 
-interface CaseStudyPageProps {
-  params: Promise<{
-    slug: string;
-  }>;
-}
-
-export async function generateStaticParams() {
-  const slugs = getAllSlugs("case-studies");
-  return slugs.map((slug) => ({
-    slug,
-  }));
-}
-
-export async function generateMetadata({ params }: CaseStudyPageProps) {
-  const { slug } = await params;
-  const caseStudy = getCaseStudy(slug);
-
+export function loader({ params }: Route.LoaderArgs) {
+  const caseStudy = getCaseStudy(params.slug);
   if (!caseStudy) {
-    return {
-      title: "Case Study Not Found",
-    };
+    throw new Response("Not Found", { status: 404 });
   }
-
-  return {
-    title: `${caseStudy.title} - Case Study | Coldran`,
-    description: caseStudy.description,
-    openGraph: {
-      title: caseStudy.title,
-      description: caseStudy.description,
-      type: "article",
-      publishedTime: caseStudy.date,
-    },
-  };
+  return { caseStudy };
 }
 
-export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
-  const { slug } = await params;
-  const caseStudy = getCaseStudy(slug);
+export const meta = ({ data }: Route.MetaArgs) => {
+  if (!data) return [{ title: "Case Study Not Found" }];
+  const { caseStudy } = data;
+  return [
+    { title: `${caseStudy.title} - Case Study | Coldran` },
+    { name: "description", content: caseStudy.description },
+    { property: "og:title", content: caseStudy.title },
+    { property: "og:description", content: caseStudy.description },
+    { property: "og:type", content: "article" },
+  ];
+};
 
-  if (!caseStudy) {
-    notFound();
-  }
+export default function CaseStudyPage({ loaderData }: Route.ComponentProps) {
+  const { caseStudy } = loaderData;
 
   return (
     <div className="max-w-4xl mx-auto px-4 lg:px-6 py-12">
-      {/* Back Button */}
       <Link href="/case-studies">
         <Button variant="ghost" className="mb-8">
           <ArrowLeft className="mr-2 h-4 w-4" />
@@ -63,7 +38,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </Button>
       </Link>
 
-      {/* Header */}
       <header className="mb-12">
         <div className="flex flex-wrap items-center gap-2 mb-4">
           <Badge variant="secondary">{caseStudy.industry}</Badge>
@@ -83,7 +57,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           {caseStudy.description}
         </p>
 
-        {/* Meta Information */}
         <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             <Building2 className="h-4 w-4" />
@@ -101,7 +74,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </div>
       </header>
 
-      {/* Results Section */}
       {caseStudy.results && caseStudy.results.length > 0 && (
         <section className="mb-12">
           <div className="flex items-center gap-2 mb-6">
@@ -132,14 +104,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </section>
       )}
 
-      {/* Content */}
       <article className="prose prose-neutral dark:prose-invert max-w-none">
-        <div className="prose prose-lg max-w-none">
-          <pre>{caseStudy.content}</pre>
-        </div>
+        <pre className="whitespace-pre-wrap">{caseStudy.content}</pre>
       </article>
 
-      {/* CTA Section */}
       <section className="mt-16 text-center p-8 bg-muted/50 rounded-lg">
         <h3 className="text-2xl font-semibold mb-4">
           Ready to achieve similar results?

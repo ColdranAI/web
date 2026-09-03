@@ -1,8 +1,6 @@
-"use client";
-
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useLocation } from "react-router";
+import Link from "@/components/link";
 import { Button } from "@/components/ui/button";
 
 type WhoAmI =
@@ -13,7 +11,7 @@ type WhoAmI =
     };
 
 export function Navbar() {
-  const pathname = usePathname();
+  const pathname = useLocation().pathname;
 
   // Default to "not ready" only on /sign-in (where we might swap to Dashboard).
   const [ready, setReady] = useState(pathname === "/sign-in" ? false : true);
@@ -59,8 +57,8 @@ export function Navbar() {
       signal: ctrl.signal,
     })
       .then((r) => (r.ok ? r.json() : { authenticated: false }))
-      .then((data: WhoAmI) => {
-        setAuth(data);
+      .then((data) => {
+        setAuth(data as WhoAmI);
         setReady(true);
       })
       .catch(() => {

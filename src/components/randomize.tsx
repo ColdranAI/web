@@ -1,5 +1,4 @@
-// ChatBot.tsx
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 
 const variants = {
   purpleOnBlack: { bg: "#000000", fill: "#985DF6" },
@@ -17,13 +16,14 @@ const variants = {
 const variantKeys = Object.keys(variants) as (keyof typeof variants)[];
 
 export function ChatBotRandom() {
-  // useMemo so it stays constant for one page load
-  const randomVariant = useMemo(() => {
-    const index = Math.floor(Math.random() * variantKeys.length);
-    return variantKeys[index];
+  // Pick after mount so server and client markup match (no hydration mismatch).
+  const [variant, setVariant] = useState<keyof typeof variants>("whiteOnBlack");
+
+  useEffect(() => {
+    setVariant(variantKeys[Math.floor(Math.random() * variantKeys.length)]);
   }, []);
 
-  const { bg, fill } = variants[randomVariant];
+  const { bg, fill } = variants[variant];
 
   return (
     <div

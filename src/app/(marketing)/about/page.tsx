@@ -1,16 +1,19 @@
-import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 
-export const metadata: Metadata = {
-  title: "About | Coldran is a Gray Cup Product",
-  description:
-    "Coldran builds AI chatbots, AI WhatsApp bots, and AI support pages. It's a product of Gray Cup, a company around tea, coffee, and software.",
-  openGraph: {
-    title: "About | Coldran is a Gray Cup Product",
-    description:
+export const meta = () => [
+  { title: "About | Coldran is a Gray Cup Product" },
+  {
+    name: "description",
+    content:
+      "Coldran builds AI chatbots, AI WhatsApp bots, and AI support pages. It's a product of Gray Cup, a company around tea, coffee, and software.",
+  },
+  { property: "og:title", content: "About | Coldran is a Gray Cup Product" },
+  {
+    property: "og:description",
+    content:
       "Coldran builds AI chatbots, AI WhatsApp bots, and AI support pages. It's a product of Gray Cup.",
   },
-};
+];
 
 export default function AboutPage() {
   return (

@@ -1,76 +1,37 @@
-import { getBlogPost, getAllSlugs } from "@/lib/mdx";
-import { notFound } from "next/navigation";
-import Link from "next/link";
+import { getBlogPost } from "@/lib/mdx";
+import Link from "@/components/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Calendar, User, Clock, Share2 } from "lucide-react";
-import { Metadata } from "next";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import "highlight.js/styles/github-dark.css";
+import { ArrowLeft, Calendar, User, Clock } from "lucide-react";
+import type { Route } from "./+types/page";
 
-interface BlogPostPageProps {
-  params: Promise<{
-    slug: string;
-  }>;
-}
-
-// Generate static params for all blog posts
-export async function generateStaticParams() {
-  const slugs = getAllSlugs("blog");
-  return slugs.map((slug: string) => ({ slug }));
-}
-
-// Generate metadata for SEO
-export async function generateMetadata({
-  params,
-}: BlogPostPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const post = getBlogPost(slug);
-
+export function loader({ params }: Route.LoaderArgs) {
+  const post = getBlogPost(params.slug);
   if (!post) {
-    return {
-      title: "Blog Post Not Found",
-    };
+    throw new Response("Not Found", { status: 404 });
   }
-
-  return {
-    title: `${post.title} | Blog`,
-    description: post.description,
-    keywords: post.tags?.join(", "),
-    authors: post.author ? [{ name: post.author }] : undefined,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: "article",
-      publishedTime: post.date,
-      authors: post.author ? [post.author] : undefined,
-      tags: post.tags,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-    },
-  };
+  return { post };
 }
 
-// Custom MDX components
+export const meta = ({ data }: Route.MetaArgs) => {
+  if (!data) return [{ title: "Blog Post Not Found" }];
+  const { post } = data;
+  return [
+    { title: `${post.title} | Blog` },
+    { name: "description", content: post.description },
+    { name: "keywords", content: post.tags?.join(", ") },
+    { property: "og:title", content: post.title },
+    { property: "og:description", content: post.description },
+    { property: "og:type", content: "article" },
+  ];
+};
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const { slug } = await params;
-  const post = getBlogPost(slug);
-
-  if (!post) {
-    notFound();
-  }
-
-  const readingTime = 5; // Approximate reading time
+export default function BlogPostPage({ loaderData }: Route.ComponentProps) {
+  const { post } = loaderData;
+  const readingTime = 5;
 
   return (
     <div className="max-w-4xl mx-auto px-4 lg:px-6 py-12">
-      {/* Back Navigation */}
       <div className="mb-8">
         <Link href="/blog">
           <Button variant="ghost" size="sm">
@@ -80,9 +41,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </Link>
       </div>
 
-      {/* Article Header */}
       <header className="mb-12">
-        {/* Tags */}
         {post.tags && post.tags.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-6">
             {post.tags.map((tag) => (
@@ -93,17 +52,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         )}
 
-        {/* Title */}
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
           {post.title}
         </h1>
 
-        {/* Description */}
         <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
           {post.description}
         </p>
 
-        {/* Meta Information */}
         <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground border-b pb-6">
           {post.author && (
             <div className="flex items-center gap-2">
@@ -128,14 +84,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </header>
 
-      {/* Article Content */}
       <article className="prose prose-lg max-w-none prose-neutral dark:prose-invert">
-        <div className="prose prose-lg max-w-none">
-          <pre>{post.content}</pre>
-        </div>
+        <pre className="whitespace-pre-wrap">{post.content}</pre>
       </article>
 
-      {/* Article Footer */}
       <footer className="mt-16 pt-8 border-t">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
           <div>
@@ -145,7 +97,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </p>
           </div>
           <div className="flex gap-3">
-            <Link href="/contact">
+            <Link href="/enterprise-contact">
               <Button size="sm">Subscribe</Button>
             </Link>
             <Link href="/case-studies">
@@ -156,34 +108,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
       </footer>
-
-      {/* Related Articles */}
-      <section className="mt-16">
-        <h3 className="text-2xl font-semibold mb-6">Continue Reading</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Link href="/blog" className="group">
-            <div className="p-6 border rounded-lg hover:shadow-md transition-shadow">
-              <h4 className="font-semibold mb-2 group-hover:text-primary transition-colors">
-                Explore All Articles
-              </h4>
-              <p className="text-muted-foreground text-sm">
-                Discover more insights on AI, customer experience, and business
-                automation.
-              </p>
-            </div>
-          </Link>
-          <Link href="/case-studies" className="group">
-            <div className="p-6 border rounded-lg hover:shadow-md transition-shadow">
-              <h4 className="font-semibold mb-2 group-hover:text-primary transition-colors">
-                Success Stories
-              </h4>
-              <p className="text-muted-foreground text-sm">
-                See how companies are transforming their customer experience.
-              </p>
-            </div>
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

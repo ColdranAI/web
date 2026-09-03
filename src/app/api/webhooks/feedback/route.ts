@@ -1,39 +1,33 @@
-import { NextResponse } from "next/server";
+import type { Route } from "./+types/route";
 
-// This should be your Discord webhook URL for feedback
-const DISCORD_WEBHOOK_URL = process.env.DISCORD_FEEDBACK_WEBHOOK_URL;
-
-export async function POST(request: Request) {
+export async function action({ request, context }: Route.ActionArgs) {
   try {
-    const body = await request.json();
-    const { message, email, twitter, type } = body;
+    const { message, email, twitter } = await request.json<{
+      message?: string;
+      email?: string;
+      twitter?: string;
+    }>();
 
     if (!message || !email) {
-      return NextResponse.json(
+      return Response.json(
         { error: "Message and email are required" },
         { status: 400 },
       );
     }
 
-    if (!DISCORD_WEBHOOK_URL) {
+    const webhookUrl = context.cloudflare.env.DISCORD_FEEDBACK_WEBHOOK_URL;
+    if (!webhookUrl) {
       console.error("Discord webhook URL is not configured");
-      return NextResponse.json(
-        { error: "Webhook not configured" },
-        { status: 500 },
-      );
+      return Response.json({ error: "Webhook not configured" }, { status: 500 });
     }
 
-    // Format the message for Discord
     const discordMessage = {
       embeds: [
         {
           title: "💬 New Feedback",
-          color: 10181046, // Purple color
+          color: 10181046,
           fields: [
-            {
-              name: "Feedback",
-              value: message,
-            },
+            { name: "Feedback", value: message },
             {
               name: "Contact",
               value: `Email: ${email}\nTwitter: ${twitter || "Not provided"}`,
@@ -44,12 +38,9 @@ export async function POST(request: Request) {
       ],
     };
 
-    // Send to Discord webhook
-    const response = await fetch(DISCORD_WEBHOOK_URL, {
+    const response = await fetch(webhookUrl, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(discordMessage),
     });
 
@@ -57,12 +48,9 @@ export async function POST(request: Request) {
       throw new Error(`Discord webhook error: ${response.statusText}`);
     }
 
-    return NextResponse.json({ success: true });
+    return Response.json({ success: true });
   } catch (error) {
     console.error("Error sending to Discord webhook:", error);
-    return NextResponse.json(
-      { error: "Failed to send to Discord" },
-      { status: 500 },
-    );
+    return Response.json({ error: "Failed to send to Discord" }, { status: 500 });
   }
 }

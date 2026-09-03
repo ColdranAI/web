@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coldran-web",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./build/client"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // Secrets (set with `wrangler secret put <NAME>`):
+  //   CONTACT_WEBHOOK_URL
+  //   DISCORD_FEEDBACK_WEBHOOK_URL
+  //   DISCORD_FEATURE_WEBHOOK_URL
+  //   DISCORD_ENTERPRISE_WEBHOOK_URL
+}

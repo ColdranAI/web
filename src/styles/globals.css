@@ -47,6 +47,12 @@
 }
 
 :root {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-monospace, monospace;
+  --font-poppins: "Poppins", var(--font-sans);
+  --font-instrument-sans: "Instrument Sans", var(--font-sans);
+  --font-public-sans: "Public Sans", var(--font-sans);
+  --font-ubuntu: var(--font-sans);
   --radius: 0.5rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

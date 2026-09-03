@@ -1,11 +1,8 @@
-import { NextResponse } from "next/server";
+import type { Route } from "./+types/route";
 
-// This should be your Discord webhook URL for enterprise inquiries
-const DISCORD_WEBHOOK_URL = process.env.DISCORD_ENTERPRISE_WEBHOOK_URL;
-
-export async function POST(request: Request) {
+export async function action({ request, context }: Route.ActionArgs) {
   try {
-    const body = await request.json();
+    const body = await request.json<Record<string, string>>();
     const {
       companyName,
       website,
@@ -23,26 +20,23 @@ export async function POST(request: Request) {
     } = body;
 
     if (!companyName || !contactEmail || !contactName) {
-      return NextResponse.json(
+      return Response.json(
         { error: "Company name, contact name, and email are required" },
         { status: 400 },
       );
     }
 
-    if (!DISCORD_WEBHOOK_URL) {
+    const webhookUrl = context.cloudflare.env.DISCORD_ENTERPRISE_WEBHOOK_URL;
+    if (!webhookUrl) {
       console.error("Discord webhook URL is not configured");
-      return NextResponse.json(
-        { error: "Webhook not configured" },
-        { status: 500 },
-      );
+      return Response.json({ error: "Webhook not configured" }, { status: 500 });
     }
 
-    // Format the message for Discord
     const discordMessage = {
       embeds: [
         {
           title: "🏢 New Enterprise Inquiry",
-          color: 5814783, // Deep blue color for enterprise
+          color: 5814783,
           fields: [
             {
               name: "🏢 Company Information",
@@ -66,7 +60,7 @@ export async function POST(request: Request) {
             },
             {
               name: "📊 Form Info",
-              value: `**Type:** ${type}\n**Step Completed:** ${step || "All steps"}\n**Submitted:** ${new Date(timestamp).toLocaleString()}`,
+              value: `**Type:** ${type}\n**Step Completed:** ${step || "All steps"}\n**Submitted:** ${timestamp ? new Date(timestamp).toLocaleString() : "n/a"}`,
               inline: false,
             },
           ],
@@ -79,12 +73,9 @@ export async function POST(request: Request) {
       ],
     };
 
-    // Send to Discord webhook
-    const response = await fetch(DISCORD_WEBHOOK_URL, {
+    const response = await fetch(webhookUrl, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(discordMessage),
     });
 
@@ -92,23 +83,13 @@ export async function POST(request: Request) {
       throw new Error(`Discord webhook error: ${response.statusText}`);
     }
 
-    // Also log to console for development
-    console.log("Enterprise inquiry submitted:", {
-      companyName,
-      contactEmail,
-      industry,
-      teamSize,
-      budgetRange,
-      timestamp: new Date().toISOString(),
-    });
-
-    return NextResponse.json({
+    return Response.json({
       success: true,
       message: "Enterprise inquiry submitted successfully",
     });
   } catch (error) {
     console.error("Error sending enterprise inquiry to Discord:", error);
-    return NextResponse.json(
+    return Response.json(
       { error: "Failed to submit enterprise inquiry" },
       { status: 500 },
     );

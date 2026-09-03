@@ -1,11 +1,18 @@
 import { getCaseStudies } from "@/lib/mdx";
-import Link from "next/link";
+import Link from "@/components/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import type { Route } from "./+types/page";
 
-export default function CaseStudiesPage() {
-  const caseStudies = getCaseStudies();
+export function loader() {
+  return { caseStudies: getCaseStudies() };
+}
+
+export const meta = () => [{ title: "Case Studies | Coldran" }];
+
+export default function CaseStudiesPage({ loaderData }: Route.ComponentProps) {
+  const { caseStudies } = loaderData;
   const featuredCaseStudies = caseStudies.filter((cs) => cs.featured);
   const regularCaseStudies = caseStudies.filter((cs) => !cs.featured);
 
