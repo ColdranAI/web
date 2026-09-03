@@ -85,8 +85,10 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
   body {
-    @apply bg-neutral-50 text-foreground;
+    /* Always white — light and dark mode alike. */
+    @apply bg-white text-foreground;
   }
 }
 
